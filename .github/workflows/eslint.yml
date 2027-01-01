@@ -17,6 +17,13 @@ on:
         branches: ["main", "master"]
         types: [opened, synchronize, reopened]
     schedule:
+        - name: Run SARIF differential gate
+          if: always() && hashFiles('eslint-results.sarif') != ''
+          uses: vovanmix-oss/sarif-baseline@v1
+          with:
+            head-sarif: 'eslint-results.sarif'
+            fail-on: 'error'
+            pr-comment: 'false'
         - cron: "40 15 * * 0"
 
 jobs:
