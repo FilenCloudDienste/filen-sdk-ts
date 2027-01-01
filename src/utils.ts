@@ -41,6 +41,7 @@ export function convertTimestampToMs(timestamp: number): number {
 
 /**
  * Normalizes a path to UNIX/Windows standards.
+ * Only a leading "file://" scheme is removed: "file:" is valid inside a file name on Linux and macOS.
  * @date 2/5/2024 - 9:13:01 PM
  *
  * @export
@@ -48,7 +49,7 @@ export function convertTimestampToMs(timestamp: number): number {
  * @returns {string}
  */
 export function normalizePath(path: string): string {
-	return pathModule.normalize(path.split("file://").join("").split("file:/").join("").split("file:").join(""))
+	return pathModule.normalize(path.replace(/^file:\/\//, ""))
 }
 
 /**
